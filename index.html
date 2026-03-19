@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>קופסת הדאגות</title>
+  <style>
+    :root{
+      --teal:#0F766E;
+      --pink:#9D174D;
+      --blue:#1E3A8A;
+      --yellow:#A16207;
+      --cream:#FFFDF7;
+      --dark:#0F172A;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      direction:rtl;
+      background:linear-gradient(180deg,#0F766E 0%, #1E3A8A 48%, #9D174D 100%);
+      color:#fff;
+    }
+    .app{
+      max-width:560px;
+      margin:0 auto;
+      min-height:100vh;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .glass{
+      border-radius:28px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+      box-shadow:0 16px 40px rgba(0,0,0,.18);
+      padding:16px;
+    }
+    .header-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      padding:6px 12px;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    h1{
+      margin:0;
+      font-size:2rem;
+      line-height:1.15;
+    }
+    .header-text{
+      margin-top:8px;
+      font-size:14px;
+      line-height:1.7;
+      color:rgba(255,255,255,.92);
+    }
+    .hero{
+      border-radius:24px;
+      background:rgba(255,255,255,.15);
+      padding:8px 12px;
+      font-size:2.3rem;
+      box-shadow:0 8px 18px rgba(0,0,0,.14);
+      flex-shrink:0;
+    }
+    .main-panel{
+      border-radius:28px;
+      background:var(--cream);
+      color:var(--dark);
+      box-shadow:0 18px 36px rgba(0,0,0,.18);
+      padding:16px;
+    }
+    .info-box{
+      margin-bottom:16px;
+      border-radius:24px;
+      border:2px dashed var(--yellow);
+      background:#fffaf0;
+      padding:16px;
+    }
+    .info-title{
+      font-weight:700;
+      color:var(--pink);
+    }
+    .info-text{
+      margin-top:8px;
+      font-size:14px;
+      line-height:1.9;
+      color:#334155;
+    }
+    .section-card{
+      margin-bottom:16px;
+      border-radius:24px;
+      background:#fff;
+      padding:16px;
+      box-shadow:0 4px 12px rgba(0,0,0,.05);
+    }
+    .soft-card{
+      margin-bottom:16px;
+      border-radius:24px;
+      background:#f8fafc;
+      padding:16px;
+    }
+    .section-title{
+      margin-bottom:12px;
+      font-size:20px;
+      font-weight:700;
+      color:var(--blue);
+    }
+    .grounding{
+      font-size:14px;
+      line-height:1.9;
+      color:#475569;
+    }
+    .grounding div{margin-bottom:6px}
+    textarea{
+      width:100%;
+      min-height:150px;
+      border-radius:20px;
+      border:1px solid #cbd5e1;
+      padding:14px;
+      font-size:16px;
+      line-height:1.9;
+      color:#1f2937;
+      outline:none;
+      font-family:inherit;
+      resize:vertical;
+      background:#fff;
+      margin-top:12px;
+    }
+    .label{
+      display:block;
+      font-size:15px;
+      font-weight:700;
+      color:#475569;
+      margin-bottom:10px;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .chip{
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      font-family:inherit;
+      transition:transform .12s ease;
+    }
+    .chip:active,.action-btn:active,.worry-btn:active,.remove-btn:active{
+      transform:scale(.98);
+    }
+    .worry-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .worry-btn{
+      width:100%;
+      border-radius:18px;
+      padding:14px;
+      text-align:right;
+      cursor:pointer;
+      font-family:inherit;
+      border:1px solid #E2E8F0;
+      background:#fff;
+      box-shadow:0 2px 8px rgba(0,0,0,.03);
+    }
+    .worry-cat{
+      font-size:13px;
+      font-weight:700;
+    }
+    .worry-text{
+      margin-top:6px;
+      font-size:14px;
+      line-height:1.8;
+    }
+    .prompt-box{
+      margin-top:12px;
+      border-radius:20px;
+      background:#fff;
+      padding:14px;
+      box-shadow:0 2px 8px rgba(0,0,0,.03);
+    }
+    .prompt-title{
+      font-size:16px;
+      font-weight:700;
+      color:var(--teal);
+    }
+    .prompt-text{
+      margin-top:6px;
+      font-size:14px;
+      line-height:1.8;
+      color:#475569;
+    }
+    .remove-btn{
+      margin-top:12px;
+      border:none;
+      border-radius:18px;
+      padding:12px 14px;
+      background:#334155;
+      color:#fff;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      font-family:inherit;
+    }
+    .actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:8px;
+    }
+    .action-btn{
+      border:none;
+      border-radius:24px;
+      padding:16px;
+      font-size:18px;
+      font-weight:700;
+      color:#fff;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(0,0,0,.14);
+      font-family:inherit;
+    }
+    .summary-banner{
+      border-radius:28px;
+      padding:20px;
+      color:#fff;
+      box-shadow:0 16px 28px rgba(0,0,0,.16);
+    }
+    .summary-row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .summary-icon{
+      border-radius:18px;
+      background:rgba(255,255,255,.15);
+      padding:12px;
+      font-size:30px;
+      line-height:1;
+      flex-shrink:0;
+    }
+    .summary-small{
+      font-size:14px;
+      color:rgba(255,255,255,.82);
+    }
+    .summary-big{
+      font-size:28px;
+      font-weight:700;
+      margin-top:4px;
+    }
+    .summary-text{
+      margin-top:12px;
+      font-size:14px;
+      line-height:1.9;
+      color:rgba(255,255,255,.95);
+    }
+    .summary-list{
+      margin:0;
+      padding-right:20px;
+      color:#475569;
+    }
+    .summary-list li{
+      margin-bottom:6px;
+      font-size:14px;
+      line-height:1.8;
+    }
+    .footer{
+      border-radius:28px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+      padding:16px;
+      text-align:center;
+      font-size:14px;
+      line-height:1.8;
+      color:rgba(255,255,255,.92);
+    }
+    @media (max-width:480px){
+      .app{padding:12px}
+      h1{font-size:1.8rem}
+      .actions{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header-top">
+        <div>
+          <div class="badge">🛡️ אפליקציה משפחתית בחירום</div>
+          <h1>קופסת הדאגות</h1>
+          <div class="header-text">מקום להוציא את הדאגות מהראש, לתת להן שם, ולהחליט מה שייך לעכשיו ומה אפשר להניח לרגע בצד.</div>
+        </div>
+        <div class="hero">📦</div>
+      </div>
+    </header>
+
+    <main class="main-panel" id="mainPanel"></main>
+
+    <footer class="footer">
+      גם במשפחה תחת עומס, פריקה קטנה ומדויקת של דאגות יכולה לייצר יותר שקט, סדר וחוסן.
+    </footer>
+  </div>
+
+  <script>
+    const palette = {
+      teal: "#0F766E",
+      pink: "#9D174D",
+      blue: "#1E3A8A",
+      yellow: "#A16207",
+      cream: "#FFFDF7",
+      dark: "#0F172A"
+    };
+
+    const categories = [
+      { id: "me", label: "עליי", emoji: "💛" },
+      { id: "kids", label: "על הילדים", emoji: "👧" },
+      { id: "fighter", label: "על מי שבמילואים", emoji: "🪖" },
+      { id: "home", label: "על הבית", emoji: "🏠" },
+      { id: "other", label: "משהו אחר", emoji: "🌧️" }
+    ];
+
+    const groundingIdeas = [
+      "עכשיו בוחרים רק דאגה אחת ומסתכלים עליה.",
+      "לא כל דאגה חייבים לפתור עכשיו. חלק אפשר להניח בקופסה לזמן מוגבל.",
+      "מותר להגיד: זה חשוב לי, אבל לא אחשוב על זה כל היום."
+    ];
+
+    const actionPrompts = [
+      {
+        title: "מה בשליטתי עכשיו?",
+        text: "למשל: לשלוח הודעה, להכין משהו למחר, לבקש עזרה, לשתות מים, לנשום, לשים תזכורת."
+      },
+      {
+        title: "מה לא בשליטתי כרגע?",
+        text: "אם זה לא בשליטתי, אפשר להניח את זה בקופסה ולחזור לזה בזמן אחר במקום להיסחב עם זה כל היום."
+      },
+      {
+        title: "מה יעזור לילדים כרגע?",
+        text: "פחות מידע, יותר נוכחות. משפט קצר, משימה קטנה, חיבוק, שגרה פשוטה."
+      }
+    ];
+
+    let worryText = "";
+    let category = "me";
+    let items = [];
+    let selectedId = null;
+    let done = false;
+
+    const mainPanel = document.getElementById("mainPanel");
+
+    function chosenCategory(id){
+      return categories.find(c => c.id === id);
+    }
+
+    function addWorry(){
+      const area = document.getElementById("worryText");
+      if (area) worryText = area.value.trim();
+      if (!worryText) return;
+      const newItem = {
+        id: Date.now(),
+        text: worryText,
+        category: category
+      };
+      items = [newItem, ...items];
+      selectedId = newItem.id;
+      worryText = "";
+      render();
+    }
+
+    function removeItem(id){
+      items = items.filter(item => item.id !== id);
+      if (selectedId === id) selectedId = null;
+      render();
+    }
+
+    function setCategory(id){
+      category = id;
+      render();
+    }
+
+    function setSelected(id){
+      selectedId = id;
+      render();
+    }
+
+    function goDone(){
+      const area = document.getElementById("worryText");
+      if (area) worryText = area.value;
+      done = true;
+      render();
+    }
+
+    function backToMain(){
+      done = false;
+      render();
+    }
+
+    function resetAll(){
+      worryText = "";
+      category = "me";
+      items = [];
+      selectedId = null;
+      done = false;
+      render();
+    }
+
+    function renderMain(){
+      const selectedItem = items.find(item => item.id === selectedId) || null;
+
+      mainPanel.innerHTML = `
+        <div class="info-box">
+          <div class="info-title">מה עושים כאן?</div>
+          <div class="info-text">
+            במקום להחזיק את כל הדאגות בפנים, כותבים אותן אחת אחת. לא כדי לבטל אותן — אלא כדי שלא יציפו את כל היום.
+          </div>
+        </div>
+
+        <div class="soft-card">
+          <div class="section-title">💛 דאגה אחת בכל פעם</div>
+          <div class="grounding">
+            ${groundingIdeas.map(idea => `<div>• ${idea}</div>`).join("")}
+          </div>
+        </div>
+
+        <div class="section-card">
+          <label class="label">מה מדאיג אותי עכשיו?</label>
+          <textarea id="worryText" placeholder="למשל: אני דואגת לשיחה שלא קיבלתי... קשה לי עם הערב לבד... אני לא יודעת איך הילדים יחזיקו מחר...">${worryText}</textarea>
+        </div>
+
+        <div class="section-card">
+          <div class="label">לאיזו קופסה הדאגה שייכת?</div>
+          <div class="chips">
+            ${categories.map(c => `
+              <button
+                class="chip"
+                onclick="setCategory('${c.id}')"
+                style="
+                  background:${category === c.id ? palette.blue : '#F8FAFC'};
+                  color:${category === c.id ? 'white' : palette.dark};
+                  border:2px solid ${category === c.id ? palette.blue : '#E2E8F0'};
+                "
+              >${c.emoji} ${c.label}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="action-btn" style="background:var(--pink)" onclick="addWorry()">✨ להכניס לקופסה</button>
+          <button class="action-btn" style="background:var(--teal)" onclick="goDone()">להמשיך</button>
+        </div>
+
+        <div class="section-card" style="margin-top:16px">
+          <div class="section-title" style="color:var(--pink)">🔒 הדאגות שכבר בקופסה</div>
+          ${items.length === 0
+            ? `<div class="grounding">עדיין לא הכנסת דאגות. אפשר להתחיל מאחת קטנה.</div>`
+            : `<div class="worry-list">
+                ${items.map(item => {
+                  const cat = chosenCategory(item.category);
+                  const active = selectedId === item.id;
+                  return `
+                    <button
+                      class="worry-btn"
+                      onclick="setSelected(${item.id})"
+                      style="
+                        background:${active ? palette.blue : '#fff'};
+                        color:${active ? 'white' : palette.dark};
+                        border-color:${active ? palette.blue : '#E2E8F0'};
+                      "
+                    >
+                      <div class="worry-cat">${cat.emoji} ${cat.label}</div>
+                      <div class="worry-text">${item.text}</div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>`
+          }
+        </div>
+
+        ${selectedItem ? `
+          <div class="soft-card">
+            <div class="section-title">עכשיו בודקים את הדאגה שנבחרה</div>
+            <div class="prompt-box">
+              <div class="prompt-text">${selectedItem.text}</div>
+            </div>
+            ${actionPrompts.map(item => `
+              <div class="prompt-box">
+                <div class="prompt-title">${item.title}</div>
+                <div class="prompt-text">${item.text}</div>
+              </div>
+            `).join("")}
+            <button class="remove-btn" onclick="removeItem(${selectedItem.id})">🗑️ להסיר את הדאגה מהקופסה</button>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function renderSummary(){
+      mainPanel.innerHTML = `
+        <div class="summary-banner" style="background:linear-gradient(135deg, ${palette.teal}, ${palette.blue})">
+          <div class="summary-row">
+            <div class="summary-icon">🌿</div>
+            <div>
+              <div class="summary-small">סיכום קצר</div>
+              <div class="summary-big">לא כל דאגה חייבת לנהל את כל היום</div>
+            </div>
+          </div>
+          <div class="summary-text">
+            דאגות הן אמיתיות. אבל כשנותנים להן שם, מקום וזמן — אפשר לנשום קצת יותר טוב, ולהתפנות למה שחשוב עכשיו.
+          </div>
+        </div>
+
+        <div class="section-card" style="margin-top:16px">
+          <div class="section-title">✅ מה אני לוקח/ת איתי להיום?</div>
+          <ul class="summary-list">
+            <li>• אני לא חייב/ת לפתור הכל עכשיו.</li>
+            <li>• אני יכול/ה לבחור דאגה אחת ולטפל רק בה.</li>
+            <li>• מותר לי לשים חלק מהדאגות בקופסה ולחזור אליהן בזמן אחר.</li>
+            <li>• הילדים צריכים ממני פחות הצפה ויותר נוכחות רגועה.</li>
+          </ul>
+        </div>
+
+        <div class="soft-card">
+          <div class="section-title" style="color:var(--pink)">מה נשאר בקופסה כרגע?</div>
+          ${items.length > 0
+            ? items.map(item => {
+                const cat = chosenCategory(item.category);
+                return `
+                  <div class="prompt-box">
+                    <div class="prompt-title">${cat.emoji} ${cat.label}</div>
+                    <div class="prompt-text">${item.text}</div>
+                  </div>
+                `;
+              }).join("")
+            : `<div class="grounding">כרגע הקופסה ריקה — וזה גם בסדר.</div>`
+          }
+        </div>
+
+        <div class="actions">
+          <button class="action-btn" style="background:var(--blue)" onclick="backToMain()">חזרה</button>
+          <button class="action-btn" style="background:var(--teal)" onclick="resetAll()">↺ התחלה מחדש</button>
+        </div>
+      `;
+    }
+
+    function render(){
+      if (done) renderSummary();
+      else renderMain();
+    }
+
+    window.addWorry = addWorry;
+    window.removeItem = removeItem;
+    window.setCategory = setCategory;
+    window.setSelected = setSelected;
+    window.goDone = goDone;
+    window.backToMain = backToMain;
+    window.resetAll = resetAll;
+
+    render();
+  </script>
+</body>
+</html>
